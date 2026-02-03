@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ritul 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(to bottom, #fff1f5, #ffe4ec);
+  color: #3b0a2a;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---------- INTRO ---------- */
+.intro {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+}
+
+.intro .card {
+  background: rgba(255,255,255,0.25);
+  padding: 40px 25px;
+  border-radius: 22px;
+  max-width: 680px;
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid rgba(255,255,255,0.8);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  margin-bottom: 18px;
+}
+
+.heart {
+  font-size: 2.5rem;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+button {
+  background: white;
+  color: #ff5f7e;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff5f7e;
+  color: white;
+}
+
+/* ---------- VALENTINE ---------- */
+.valentine .card {
+  background: rgba(255,255,255,0.85);
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  max-width: 720px;
+}
+
+.button-zone {
+  position: relative;
+  height: 150px;
+}
+
+.valentine button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#yesBtn { left: 20%; background: #ff3b7a; color: white; }
+#noBtn { left: 60%; }
+
+/* ---------- SHAYARI ---------- */
+.shayari-container {
+  max-width: 800px;
+  text-align: center;
+}
+
+.shayari {
+  background: rgba(255,255,255,0.6);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 20px 0;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+footer {
+  margin-top: 40px;
+  opacity: 0.75;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="card">
+    <img src="ritul.jpg" alt="Ritul 💕" class="photo">
+    <div class="heart">❤️</div>
+    <h1>Ritul 🌸</h1>
+    <p>My heart chose you 💗✨</p>
+    <button onclick="document.getElementById('valentine').scrollIntoView()">Continue 💌</button>
+  </div>
+</section>
+
+<!-- VALENTINE -->
+<section class="valentine" id="valentine">
+  <div class="card">
+    <h1>Ritul, will you be my Valentine? 🥺💘</h1>
+    <div class="button-zone" id="zone">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+    <div id="result" style="display:none;">
+      <h2>YAY 🎉💞</h2>
+      <p>You just made my heart smile 😊💓</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHAYARI -->
+<section>
+  <div class="shayari-container">
+    <h1>Ritul 🌙</h1>
+    <h2>Meri har baat ka matlab tum ho 💫</h2>
+
+    <div class="shayari">
+      Tumhara naam loon to saans thehar jaati hai 💭<br>
+      Shayad dil ne maan liya hai 💗<br>
+      Ab sukoon sirf tum ho 🌷
+    </div>
+
+    <div class="shayari">
+      Main shayar nahi tha Ritul ✍️<br>
+      Tumse baat hui to alfaaz seekh gaya ✨
+    </div>
+
+    <div class="shayari">
+      Raat ke khayalon mein bhi tum ho 🌙<br>
+      Subah ki duaon mein bhi tum ☀️
+    </div>
+
+    <footer>
+      ❤️ Always yours, Rajat 💌
+    </footer>
+  </div>
+</section>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 60 + "%";
+});
+
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  confetti();
+  setTimeout(() => {
+    document.querySelector("section:last-of-type").scrollIntoView();
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
